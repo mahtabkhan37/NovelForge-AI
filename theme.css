@@ -1,0 +1,335 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   theme.css  –  NovelForge AI  –  Mobile-First Custom Styling
+   Optimised for 360–430px smartphone viewports in Gradio gr.Blocks()
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Google Font Import ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap');
+
+/* ── Root Variables ──────────────────────────────────────────────────────── */
+:root {
+  --ink:         #1a1410;
+  --parchment:   #faf7f0;
+  --cream:       #f2eddf;
+  --gold:        #c9972c;
+  --gold-light:  #e8c06a;
+  --burgundy:    #7a1f2e;
+  --forest:      #1e3a2f;
+  --charcoal:    #2d2820;
+  --mist:        #8a7f72;
+  --border:      rgba(201, 151, 44, 0.25);
+  --shadow:      rgba(26, 20, 16, 0.15);
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Source Serif 4', Georgia, serif;
+}
+
+/* ── Base Container ──────────────────────────────────────────────────────── */
+.gradio-container {
+  background: var(--ink) !important;
+  font-family: var(--font-body) !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── App Header Banner ───────────────────────────────────────────────────── */
+.novel-header {
+  background: linear-gradient(135deg, var(--charcoal) 0%, #0d0a07 100%);
+  border-bottom: 1px solid var(--gold);
+  padding: 20px 16px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.novel-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,151,44,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.novel-header h1 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.6rem, 6vw, 2.4rem) !important;
+  font-weight: 700 !important;
+  color: var(--gold-light) !important;
+  margin: 0 0 4px !important;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(201,151,44,0.3);
+}
+
+.novel-header p {
+  font-family: var(--font-body) !important;
+  font-style: italic;
+  color: var(--mist) !important;
+  font-size: 0.85rem !important;
+  margin: 0 !important;
+}
+
+/* ── Section Labels ──────────────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-display) !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--gold) !important;
+  margin-bottom: 8px !important;
+  display: block;
+}
+
+/* ── Gradio Block / Column Layout ────────────────────────────────────────── */
+.gr-block, .gr-box, .gr-column, .gr-row {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ── Textbox / Input Overrides ───────────────────────────────────────────── */
+.gr-textbox textarea,
+.gr-textbox input,
+textarea.scroll-hide,
+input[type="text"],
+input[type="password"] {
+  background: var(--charcoal) !important;
+  color: var(--parchment) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.65 !important;
+  padding: 12px 14px !important;
+  transition: border-color 0.2s ease !important;
+  -webkit-text-fill-color: var(--parchment) !important;
+  caret-color: var(--gold) !important;
+}
+
+.gr-textbox textarea:focus,
+.gr-textbox input:focus,
+textarea.scroll-hide:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(201,151,44,0.12) !important;
+  outline: none !important;
+}
+
+.gr-textbox label,
+.gr-number label,
+label.gr-block-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: var(--mist) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+}
+
+/* ── Number Input ────────────────────────────────────────────────────────── */
+.gr-number input[type="number"] {
+  background: var(--charcoal) !important;
+  color: var(--parchment) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  padding: 10px 14px !important;
+}
+
+/* ── Primary Action Button ───────────────────────────────────────────────── */
+.generate-btn,
+button.primary {
+  background: linear-gradient(135deg, var(--gold) 0%, #a37820 100%) !important;
+  color: var(--ink) !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-display) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  padding: 14px 24px !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  box-shadow: 0 4px 16px rgba(201,151,44,0.3) !important;
+  min-height: 52px !important;
+  touch-action: manipulation;
+}
+
+.generate-btn:active,
+button.primary:active {
+  transform: scale(0.98) !important;
+  box-shadow: 0 2px 8px rgba(201,151,44,0.2) !important;
+}
+
+/* ── Secondary / Copy Button ─────────────────────────────────────────────── */
+button.secondary,
+.copy-btn {
+  background: transparent !important;
+  color: var(--gold) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  padding: 11px 20px !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+  min-height: 46px !important;
+  touch-action: manipulation;
+}
+
+button.secondary:hover,
+.copy-btn:hover {
+  background: rgba(201,151,44,0.08) !important;
+  border-color: var(--gold) !important;
+}
+
+/* ── Log Output Box ──────────────────────────────────────────────────────── */
+.log-box textarea {
+  background: #0d0b09 !important;
+  color: #9cba8c !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 0.8rem !important;
+  line-height: 1.7 !important;
+  border: 1px solid rgba(156, 186, 140, 0.2) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 12px 14px !important;
+}
+
+/* ── Manuscript Output ───────────────────────────────────────────────────── */
+.manuscript-box textarea {
+  background: var(--charcoal) !important;
+  color: var(--parchment) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.8 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 16px 18px !important;
+}
+
+/* ── Critique Box ────────────────────────────────────────────────────────── */
+.critique-box textarea {
+  background: #0f0c1a !important;
+  color: #c4b8e8 !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 0.8rem !important;
+  line-height: 1.7 !important;
+  border: 1px solid rgba(180, 150, 220, 0.25) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 12px 14px !important;
+}
+
+/* ── Accordion / Tab ─────────────────────────────────────────────────────── */
+.gr-accordion {
+  background: var(--charcoal) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden !important;
+}
+
+.gr-accordion .gr-accordion-header {
+  background: rgba(201,151,44,0.08) !important;
+  color: var(--gold) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* ── Divider / Ornament ──────────────────────────────────────────────────── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.ornament span {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+/* ── Status / Progress Indicator ─────────────────────────────────────────── */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-idle    { background: rgba(138,127,114,0.15); color: var(--mist); }
+.status-running { background: rgba(201,151,44,0.15);  color: var(--gold); }
+.status-done    { background: rgba(30,58,47,0.3);     color: #6dbf8a; }
+.status-error   { background: rgba(122,31,46,0.25);   color: #e87a8a; }
+
+/* ── Scrollbar Styling ───────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Mobile-Specific Overrides (≤480px) ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .gradio-container {
+    padding: 0 !important;
+  }
+
+  .gr-block .gr-block,
+  .gr-padded {
+    padding: 10px !important;
+  }
+
+  .gr-textbox textarea,
+  .gr-textbox input,
+  textarea.scroll-hide {
+    font-size: 16px !important; /* Prevent iOS auto-zoom */
+    padding: 10px 12px !important;
+  }
+
+  .generate-btn,
+  button.primary {
+    font-size: 0.95rem !important;
+    padding: 13px 16px !important;
+  }
+
+  .novel-header {
+    padding: 16px 12px 12px !important;
+  }
+}
+
+/* ── Tablet (481px–768px) ────────────────────────────────────────────────── */
+@media (min-width: 481px) and (max-width: 768px) {
+  .gradio-container {
+    padding: 0 8px !important;
+  }
+}
+
+/* ── Wide Screen ─────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .gradio-container {
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+  }
+}
